@@ -1,0 +1,25 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Cancel Booking — Tazanco Cycles{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 0 auto; padding: 8rem 4% 4rem; text-align: center;">
+  <h1 style="font-family: var(--font-display); font-size: 2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem;">
+    CANCEL <span class="accent">BOOKING?</span>
+  </h1>
+  <p style="color: var(--muted); margin-bottom: 2rem;">
+    Are you sure you want to cancel booking <strong style="color:var(--white);">{{ booking.booking_ref }}</strong>
+    for <strong style="color:var(--white);">{{ booking.bike.name }}</strong> on {{ booking.rental_date }}?
+    This cannot be undone.
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <div style="display:flex; gap:1rem; justify-content:center;">
+      <a href="{% url 'bookings:my_bookings' %}" class="btn-ghost">Keep Booking</a>
+      <button type="submit" class="btn-primary" style="cursor:pointer; border-color:#e53935; background:#e53935; color:white;">
+        Yes, Cancel It
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Tazanco Cycles{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}"/>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="{% url 'bikes:home' %}" class="nav-logo">
+  <span class="nav-logo-chip"><img src="{% static 'images/logo-icon.png' %}" alt="Tazanco Cycles logo"/></span>
+  <span class="nav-logo-text-block">
+    <span class="nav-logo-title">TAZANCO CYCLES</span>
+    <span class="nav-logo-tagline">Ride Beyond Limits</span>
+  </span>
+</a>
+    <ul class="nav-links">
+      <li><a href="{% url 'bikes:catalog' %}">Bikes</a></li>
+      {% if user.is_authenticated %}
+        <li><a href="{% url 'bookings:create_booking' %}">Book a Ride</a></li>
+        <li><a href="{% url 'bookings:my_bookings' %}">My Bookings</a></li>
+        <li><a href="{% url 'accounts:logout' %}" class="btn-nav">Sign Out</a></li>
+      {% else %}
+        <li><a href="{% url 'accounts:login' %}" class="btn-nav">Sign In</a></li>
+      {% endif %}
+    </ul>
+    <button class="nav-burger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="{% url 'bikes:catalog' %}">Bikes</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'bookings:create_booking' %}">Book a Ride</a>
+      <a href="{% url 'bookings:my_bookings' %}">My Bookings</a>
+      <a href="{% url 'accounts:logout' %}">Sign Out</a>
+    {% else %}
+      <a href="{% url 'accounts:login' %}">Sign In</a>
+    {% endif %}
+  </div>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+    <div class="messages-wrap">
+      {% for message in messages %}
+        <div class="django-message django-message-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- PAGE CONTENT -->
+  {% block content %}{% endblock %}
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        
+        <p>Premium bicycle rentals under Tanzanco Enterprise. Ride more, worry less.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Explore</strong>
+          <a href="{% url 'bikes:catalog' %}">Bike Catalog</a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'bookings:create_booking' %}">Book a Ride</a>
+          {% endif %}
+        </div>
+        <div>
+          <strong>Account</strong>
+          {% if user.is_authenticated %}
+            <a href="{% url 'bookings:my_bookings' %}">My Bookings</a>
+            <a href="{% url 'accounts:logout' %}">Sign Out</a>
+          {% else %}
+            <a href="{% url 'accounts:login' %}">Sign In</a>
+            <a href="{% url 'accounts:register' %}">Register</a>
+          {% endif %}
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <a href="aniemmanuella82@.com">aniemmanuella82@.com</a>
+          <a href="tel:+234 9060 9673 45">+234 9060 9673 45</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Tanzanco Enterprise. All rights reserved.</p>
+      <p>Developed by Ellacodes Nigeria</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

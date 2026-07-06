@@ -1,0 +1,118 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Book a Ride — Tazanco Cycles{% endblock %}
+
+{% block extra_css %}
+<style>
+  .booking-layout { display: flex; gap: 2.5rem; padding: 2.5rem 4% 4rem; align-items: flex-start; flex-wrap: wrap; }
+  .booking-form-wrap { flex: 1; min-width: 280px; }
+  .booking-form-wrap h2 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; text-transform: uppercase; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-family: var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .addon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .addon-box { border: 1px solid var(--border); padding: 0.8rem 1rem; display: flex; align-items: center; justify-content: space-between; }
+  @media (max-width: 700px) {
+    .form-row, .addon-grid { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+  <div class="page-hero">
+    <p class="section-eyebrow"> SCHEDULE YOUR RIDE</p>
+    <h1>BOOK A <span class="accent">BIKE</span></h1>
+    <p>Choose your bike, pick a time, and you're good to go.</p>
+  </div>
+
+  <div class="booking-layout">
+    <div class="booking-form-wrap">
+
+      {% if form.non_field_errors %}
+        <div class="form-errors">
+          <ul>
+            {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+
+        <h2> Select Your Bike</h2>
+        <div class="form-group">
+          <label for="{{ form.bike.id_for_label }}">Bike</label>
+          {{ form.bike }}
+          {% if form.bike.errors %}<div class="field-errors">{{ form.bike.errors|striptags }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.location.id_for_label }}">Pickup Location</label>
+          {{ form.location }}
+          {% if form.location.errors %}<div class="field-errors">{{ form.location.errors|striptags }}</div>{% endif %}
+        </div>
+
+        <h2 style="margin-top:2.5rem;"> Pick Your Time</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="{{ form.rental_date.id_for_label }}">Date</label>
+            {{ form.rental_date }}
+            {% if form.rental_date.errors %}<div class="field-errors">{{ form.rental_date.errors|striptags }}</div>{% endif %}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.time_slot.id_for_label }}">Time Slot</label>
+            {{ form.time_slot }}
+            {% if form.time_slot.errors %}<div class="field-errors">{{ form.time_slot.errors|striptags }}</div>{% endif %}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="{{ form.duration_hours.id_for_label }}">Duration</label>
+          {{ form.duration_hours }}
+        </div>
+
+        <h2 style="margin-top:2.5rem;"> Add-ons</h2>
+        <div class="addon-grid">
+          <div class="addon-box">
+            <label class="checkbox-field">{{ form.addon_helmet }} Helmet Rental</label>
+            <span class="accent" style="font-family:var(--font-display);">+₦300</span>
+          </div>
+          <div class="addon-box">
+            <label class="checkbox-field">{{ form.addon_lock }} Bike Lock</label>
+            <span class="accent" style="font-family:var(--font-display);">+₦150</span>
+          </div>
+          <div class="addon-box">
+            <label class="checkbox-field">{{ form.addon_basket }} Front Basket</label>
+            <span class="accent" style="font-family:var(--font-display);">+₦200</span>
+          </div>
+          <div class="addon-box">
+            <label class="checkbox-field">{{ form.addon_lights }} LED Light Set</label>
+            <span class="accent" style="font-family:var(--font-display);">+₦250</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.notes.id_for_label }}">Special Requests / Notes</label>
+          {{ form.notes }}
+        </div>
+
+        <div style="margin-top:2rem;">
+          <button type="submit" class="btn-primary" style="width:100%; cursor:pointer; border:2px solid var(--accent);">
+            ✓ Confirm Booking
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="booking-summary">
+      <h3> Good to Know</h3>
+      <p style="color:var(--muted); font-size:0.85rem; line-height:1.7; margin-bottom:1rem;">
+        Your total will be calculated automatically based on the bike's hourly rate, duration, and any add-ons you select.
+      </p>
+      <p style="color:var(--muted); font-size:0.85rem; line-height:1.7;">
+        A valid ID is required at pickup. Late returns are charged at the standard hourly rate.
+      </p>
+    </aside>
+  </div>
+
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Tazanco Cycles — Rent. Ride. Repeat.{% endblock %}
+
+{% block content %}
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text" aria-hidden="true">RIDE</div>
+    <div class="hero-content">
+      <p class="hero-eyebrow"></p>
+      <h1 class="hero-headline">
+        FEEL THE<br/>
+        <span class="accent">SPEED.</span><br/>
+        OWN THE<br/>
+        ROAD.
+      </h1>
+      <p class="hero-sub">Premium bicycle rentals for every kind of rider. Book in minutes, ride in style.</p>
+      <div class="hero-cta">
+        <a href="{% url 'bikes:catalog' %}" class="btn-primary">Browse Bikes</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'bookings:create_booking' %}" class="btn-ghost">Schedule a Ride</a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn-ghost">Schedule a Ride</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stat-card">
+        <span class="stat-num">{{ featured_bikes|length }}<span class="accent">+</span></span>
+        <span class="stat-label">Bikes Available</span>
+      </div>
+      <div class="hero-slash-graphic" aria-hidden="true">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="none">
+          <polygon points="80,0 300,0 220,400 0,400" fill="#3DAA6B" opacity="0.08"/>
+          <polygon points="120,0 300,0 260,400 80,400" fill="#3DAA6B" opacity="0.05"/>
+        </svg>
+      </div>
+      <div class="hero-img-frame">
+        <img src="static/images/image4.jpeg" alt="Cyclist riding fast" loading="eager"/>
+      </div>
+      <div class="hero-stat-card card-2">
+        <span class="stat-num">4.5<span class="accent">★</span></span>
+        <span class="stat-label">Avg. Rating</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how">
+    <div class="section-header">
+      <h2 class="section-title">RIDE IN <span class="accent">THREE STEPS</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="15" stroke="#3DAA6B" stroke-width="1.5"/>
+            <path d="M10 16.5l4 4 8-8" stroke="#3DAA6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Pick Your Bike</h3>
+        <p>Browse our catalog of road, mountain, city, and hybrid bikes. Filter by type, size, or price.</p>
+      </div>
+      <div class="step-divider" aria-hidden="true">||</div>
+      <div class="step">
+        <div class="step-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="6" width="24" height="22" rx="2" stroke="#3DAA6B" stroke-width="1.5"/>
+            <path d="M4 12h24M11 4v4M21 4v4" stroke="#3DAA6B" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Schedule Your Ride</h3>
+        <p>Choose your pickup date, time, and duration. Our smart scheduler shows real-time availability.</p>
+      </div>
+      <div class="step-divider" aria-hidden="true">||</div>
+      <div class="step">
+        <div class="step-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="11" cy="22" r="5" stroke="#3DAA6B" stroke-width="1.5"/>
+            <circle cx="24" cy="22" r="5" stroke="#3DAA6B" stroke-width="1.5"/>
+            <path d="M16 22V12l-5-4h8l4 4v6" stroke="#3DAA6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Ride & Return</h3>
+        <p>Pick up your bike from our depot. Ride at your own pace. Return when you're done — it's that simple.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED BIKES -->
+  <section class="section featured">
+    <div class="section-header">
+      <h2 class="section-title">FEATURED <span class="accent">BIKES</span></h2>
+    </div>
+    <div class="bike-grid">
+      {% for bike in featured_bikes %}
+        <div class="bike-card">
+          <a href="{% url 'bikes:bike_detail' bike.pk %}" class="bike-img-wrap" style="display:block;">
+            {% if bike.image %}
+              <img src="{{ bike.image.url }}" alt="{{ bike.name }}"/>
+            {% else %}
+              <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?w=500&q=80" alt="{{ bike.name }}"/>
+            {% endif %}
+            <span class="bike-tag">{{ bike.get_bike_type_display|upper }}</span>
+          </a>
+          <div class="bike-info">
+            <h4><a href="{% url 'bikes:bike_detail' bike.pk %}" style="color:inherit;">{{ bike.name }}</a></h4>
+            <p>{{ bike.description|truncatechars:80 }}</p>
+            <div class="bike-footer">
+              <span class="bike-price"><span class="accent">₦{{ bike.price_per_hour|floatformat:0 }}</span>/hr</span>
+              <a href="{% url 'bikes:bike_detail' bike.pk %}" class="btn-small">View Details</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p style="color:var(--muted);">No bikes available yet — check back soon!</p>
+      {% endfor %}
+    </div>
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <a href="{% url 'bikes:catalog' %}" class="btn-primary">View Full Catalog</a>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <section class="stats-band">
+    <div class="stat-item">
+      <span class="stat-big accent">20<sup>+</sup></span>
+      <span>Bikes in Fleet</span>
+    </div>
+    <div class="stat-divider">||</div>
+    <div class="stat-item">
+      <span class="stat-big accent">200<sup>+</sup></span>
+      <span>Happy Riders</span>
+    </div>
+    <div class="stat-divider">||</div>
+    <div class="stat-item">
+      <span class="stat-big accent">4.9<sup>★</sup></span>
+      <span>Average Rating</span>
+    </div>
+    <div class="stat-divider">||</div>
+    <div class="stat-item">
+      <span class="stat-big accent">3</span>
+      <span>Pickup Locations</span>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="cta-slash" aria-hidden="true"></div>
+    <div class="cta-content">
+      <h2>READY TO <span class="accent">ROLL?</span></h2>
+      <p>Join over 200 riders. Your next adventure starts with one booking.</p>
+      <div class="hero-cta">
+        {% if user.is_authenticated %}
+          <a href="{% url 'bookings:create_booking' %}" class="btn-primary">Book a Ride</a>
+        {% else %}
+          <a href="{% url 'accounts:register' %}" class="btn-primary">Create Account</a>
+        {% endif %}
+        <a href="{% url 'bikes:catalog' %}" class="btn-ghost">See Bikes First</a>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

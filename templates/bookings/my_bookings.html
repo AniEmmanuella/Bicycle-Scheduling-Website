@@ -1,0 +1,60 @@
+{% extends 'base/base.html' %}
+
+{% block title %}My Bookings — Tazanco Cycles{% endblock %}
+
+{% block content %}
+
+  <div class="page-hero">
+    <p class="section-eyebrow"> YOUR SCHEDULE</p>
+    <h1>MY <span class="accent">BOOKINGS</span></h1>
+    <p>Track, manage, and review all your scheduled rides.</p>
+  </div>
+
+  <div style="padding: 2rem 4% 4rem;">
+    {% if bookings %}
+      <div class="bookings-table-wrap">
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Bike</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Duration</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in bookings %}
+              <tr>
+                <td>{{ booking.booking_ref }}</td>
+                <td><a href="{% url 'bikes:bike_detail' booking.bike.pk %}" style="color:var(--accent);">{{ booking.bike.name }}</a></td>
+                <td>{{ booking.rental_date }}</td>
+                <td>{{ booking.get_time_slot_display }}</td>
+                <td>{{ booking.get_duration_hours_display }}</td>
+                <td>₦{{ booking.grand_total }}</td>
+                <td><span class="status-pill status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                <td>
+                  {% if booking.status == 'pending' or booking.status == 'confirmed' %}
+                    <a href="{% url 'bookings:cancel_booking' booking.pk %}" style="color:#e53935; font-size:0.85rem;">Cancel</a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>No Bookings Yet</h3>
+        <p>You haven't scheduled any rides. Let's fix that.</p>
+        <div style="margin-top:1.5rem;">
+          <a href="{% url 'bikes:catalog' %}" class="btn-primary">Browse Bikes</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+{% endblock %}

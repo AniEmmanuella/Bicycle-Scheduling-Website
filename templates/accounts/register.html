@@ -1,0 +1,81 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Create Account — Tazanco Cycles{% endblock %}
+
+{% block extra_css %}
+<style>
+  .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 6rem 4% 4rem; }
+  .auth-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); width: 100%; max-width: 480px; padding: 2rem; }
+  .auth-card h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .auth-card p.sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.8rem; }
+  .auth-footer-text { text-align: center; font-size: 0.85rem; color: var(--muted); padding-top: 1.5rem; }
+  .auth-footer-text a { color: var(--accent); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .help-text { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; line-height: 1.5; }
+  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>JOIN THE <span class="accent">RIDE</span></h2>
+    <p class="sub">Create your Tazanco account. It takes 30 seconds.</p>
+
+    {% if form.non_field_errors %}
+      <div class="form-errors">
+        <ul>{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.first_name.id_for_label }}">First Name</label>
+          {{ form.first_name }}
+          {% if form.first_name.errors %}<div class="field-errors">{{ form.first_name.errors|striptags }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+          {{ form.last_name }}
+          {% if form.last_name.errors %}<div class="field-errors">{{ form.last_name.errors|striptags }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}<div class="field-errors">{{ form.username.errors|striptags }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.email.id_for_label }}">Email Address</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="field-errors">{{ form.email.errors|striptags }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.password1.id_for_label }}">Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<div class="field-errors">{{ form.password1.errors|striptags }}</div>{% endif %}
+        <div class="help-text">At least 8 characters. Avoid common passwords.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<div class="field-errors">{{ form.password2.errors|striptags }}</div>{% endif %}
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%; cursor:pointer; border:2px solid var(--accent); margin-top:0.5rem;">
+        Create Account →
+      </button>
+    </form>
+
+    <div class="auth-footer-text">
+      Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
