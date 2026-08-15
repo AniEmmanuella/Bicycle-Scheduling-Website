@@ -56,15 +56,42 @@
       </div>
 
       <div class="form-group">
-        <label for="{{ form.password1.id_for_label }}">Password</label>
-        {{ form.password1 }}
+  <label for="{{ form.password1.id_for_label }}">Password</label>
+  <div style="position:relative;">
+    {{ form.password1 }}
+    <button type="button" onclick="togglePass1()" style="
+      position:absolute; right:0.8rem; top:50%;
+      transform:translateY(-50%);
+      background:none; border:none;
+      color:var(--muted); cursor:pointer;
+      font-family:var(--font-display);
+      font-size:0.8rem; letter-spacing:0.08em;
+      text-transform:uppercase;">
+      SHOW
+    </button>
+  </div>
+  <div class="help-text">At least 8 characters. Avoid common passwords.</div>
+</div>
         {% if form.password1.errors %}<div class="field-errors">{{ form.password1.errors|striptags }}</div>{% endif %}
         <div class="help-text">At least 8 characters. Avoid common passwords.</div>
       </div>
 
-      <div class="form-group">
-        <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
-        {{ form.password2 }}
+        <div class="form-group">
+  <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+  <div style="position:relative;">
+    {{ form.password2 }}
+    <button type="button" onclick="togglePass2()" style="
+      position:absolute; right:0.8rem; top:50%;
+      transform:translateY(-50%);
+      background:none; border:none;
+      color:var(--muted); cursor:pointer;
+      font-family:var(--font-display);
+      font-size:0.8rem; letter-spacing:0.08em;
+      text-transform:uppercase;">
+      SHOW
+    </button>
+  </div>
+</div>
         {% if form.password2.errors %}<div class="field-errors">{{ form.password2.errors|striptags }}</div>{% endif %}
       </div>
 
@@ -78,4 +105,28 @@
     </div>
   </div>
 </div>
+<script>
+  function togglePass1() {
+    const field = document.getElementById('id_password1');
+    const btn = event.target;
+    if (field.type === 'password') {
+      field.type = 'text';
+      btn.textContent = 'HIDE';
+    } else {
+      field.type = 'password';
+      btn.textContent = 'SHOW';
+    }
+  }
+  function togglePass2() {
+    const field = document.getElementById('id_password2');
+    const btn = event.target;
+    if (field.type === 'password') {
+      field.type = 'text';
+      btn.textContent = 'HIDE';
+    } else {
+      field.type = 'password';
+      btn.textContent = 'SHOW';
+    }
+  }
+</script>
 {% endblock %}
