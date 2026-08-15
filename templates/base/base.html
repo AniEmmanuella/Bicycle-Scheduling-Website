@@ -27,6 +27,9 @@
       {% if user.is_authenticated %}
         <li><a href="{% url 'bookings:create_booking' %}">Book a Ride</a></li>
         <li><a href="{% url 'bookings:my_bookings' %}">My Bookings</a></li>
+        <li><a href="{% url 'bookings:dashboard' %}" style="color:var(--accent);">Dashboard</a>
+        </li>
+
         <li><a href="{% url 'accounts:logout' %}" class="btn-nav">Sign Out</a></li>
       {% else %}
         <li><a href="{% url 'accounts:login' %}" class="btn-nav">Sign In</a></li>
@@ -41,6 +44,7 @@
     {% if user.is_authenticated %}
       <a href="{% url 'bookings:create_booking' %}">Book a Ride</a>
       <a href="{% url 'bookings:my_bookings' %}">My Bookings</a>
+      <a href="{% url 'bookings:dashboard' %}">Dashboard</a>
       <a href="{% url 'accounts:logout' %}">Sign Out</a>
     {% else %}
       <a href="{% url 'accounts:login' %}">Sign In</a>

@@ -13,7 +13,11 @@ SECRET_KEY = 'django-insecure-tazanco-cycles-sen310-assignment-change-this-key'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost','*']
+
+CSRF_TRUSTED_ORIGINS = [
+    'http://127.0.0.1:8000',
+    'http://172.20.10.6:8000',]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -83,6 +87,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 
 # Media files (bike images uploaded via admin)
 MEDIA_URL = '/media/'

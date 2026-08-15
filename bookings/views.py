@@ -4,6 +4,8 @@ from django.contrib import messages
 from .forms import BookingForm
 from .models import Booking
 from bikes.models import Bike
+from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Count
 
 
 @login_required
@@ -61,3 +63,41 @@ def cancel_booking(request, pk):
         messages.success(request, f'Booking {booking.booking_ref} has been cancelled.')
         return redirect('bookings:my_bookings')
     return render(request, 'bookings/cancel_confirm.html', {'booking': booking})
+
+
+
+@staff_member_required
+def admin_dashboard(request):
+    from django.contrib.auth.models import User
+    from bikes.models import Bike
+
+    total_bikes = Bike.objects.count()
+    available_bikes = Bike.objects.filter(is_available=True).count()
+    total_bookings = Booking.objects.count()
+    total_users = User.objects.count()
+
+    recent_bookings = Booking.objects.select_related(
+        'user', 'bike'
+    ).order_by('-created_at')[:10]
+
+    status_counts = {
+        'confirmed': Booking.objects.filter(status='confirmed').count(),
+        'pending': Booking.objects.filter(status='pending').count(),
+        'cancelled': Booking.objects.filter(status='cancelled').count(),
+        'completed': Booking.objects.filter(status='completed').count(),
+    }
+
+    popular_bikes = Bike.objects.annotate(
+        booking_count=Count('bookings')
+    ).order_by('-booking_count')[:5]
+
+    context = {
+        'total_bikes': total_bikes,
+        'available_bikes': available_bikes,
+        'total_bookings': total_bookings,
+        'total_users': total_users,
+        'recent_bookings': recent_bookings,
+        'status_counts': status_counts,
+        'popular_bikes': popular_bikes,
+    }
+    return render(request, 'bookings/dashboard.html', context)
